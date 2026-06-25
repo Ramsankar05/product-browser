@@ -1,0 +1,15 @@
+# Web framework — lightweight, async-native, auto-generates OpenAPI docs
+fastapi==0.115.12
+
+# ASGI server — runs our FastAPI app; [standard] adds uvloop for speed
+uvicorn[standard]==0.34.3
+
+# PostgreSQL async driver — fastest Python PG driver, written in Cython
+# We use it directly (not through SQLAlchemy) for max performance + COPY support
+asyncpg==0.30.0
+
+# Loads settings from environment variables / .env files with type validation
+pydantic-settings==2.9.1
+
+# Reads .env files into os.environ so pydantic-settings can pick them up
+python-dotenv==1.1.1
