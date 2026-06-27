@@ -25,7 +25,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.database import create_pool, init_db
 from app.routers import products
 from app.schemas import HealthResponse
-
+from fastapi.responses import RedirectResponse
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -92,6 +92,9 @@ app.add_middleware(
 # ---------------------------------------------------------------------------
 # Include the products router. All its routes (/api/products, /api/products/categories,
 # etc.) are now part of the app.
+@app.get("/", include_in_schema=False)
+async def root():
+    return RedirectResponse(url="/docs")
 app.include_router(products.router)
 
 
